@@ -11,16 +11,17 @@ class AppError extends Error {
 
 class ValidationError extends AppError {
   constructor(message, errors = []) {
-    super(message || 'Validation failed', 400);
+    super(message || 'One or more validation errors occurred. Please check your input and try again.', 400);
     this.errors = errors;
     this.name = 'ValidationError';
   }
 }
 
 class AuthenticationError extends AppError {
-  constructor(message = 'Authentication failed') {
+  constructor(message = 'Authentication failed', errors = []) {
     super(message, 401);
     this.name = 'AuthenticationError';
+    this.errors = errors;
   }
 }
 
